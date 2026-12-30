@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontak | SULAM NISA</title>
+    <link rel="stylesheet" href="kontak.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">SULAM <span>NISA</span></div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="profile.html">Profile</a>
+            <a href="produk.html">Produk</a>
+            <a href="kreatif.html">Creative</a>
+            <a href="kontak.html" class="active">Kontak</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="subtitle">WE WOULD LOVE TO HEAR FROM YOU</p>
+            <h1>Hubungi <span>Kami</span></h1>
+            <p>
+                Ada pertanyaan, ingin memesan produk,
+                atau ingin membuat sulaman khusus?
+                Kami siap mendengarkan pesanmu.
+            </p>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section">
+
+        <div class="contact-info">
+            <p class="small-title">GET IN TOUCH</p>
+            <h2>Mari Terhubung<br>Dengan SULAM NISA</h2>
+
+            <p class="description">
+                Setiap karya memiliki cerita.
+                Kami senang menjadi bagian dari cerita indahmu
+                melalui sentuhan sulaman tangan.
+            </p>
+
+            <div class="info-box">
+                <div class="icon">✉</div>
+                <div>
+                    <h3>Email</h3>
+                    <p>[Email usaha kamu]</p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <div class="icon">◎</div>
+                <div>
+                    <h3>Instagram</h3>
+                    <a href="https://instagram.com/sulam.nisa"
+                       target="_blank">
+                       @sulam.nisa
+                    </a>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <div class="icon">⌖</div>
+                <div>
+                    <h3>Lokasi</h3>
+                    <p>[Kota atau wilayah usaha]</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- FORM -->
+        <div class="contact-form">
+            <h2>Kirim Pesan</h2>
+            <p class="form-desc">
+                Silakan isi formulir berikut untuk menyampaikan
+                pertanyaan atau permintaan pemesanan.
+            </p>
+
+            <form id="contactForm">
+
+                <label>Nama Lengkap</label>
+                <input type="text" id="nama"
+                       placeholder="Masukkan nama kamu" required>
+
+                <label>Email</label>
+                <input type="email" id="email"
+                       placeholder="Masukkan email kamu" required>
+
+                <label>Subjek</label>
+                <select id="subjek" required>
+                    <option value="">Pilih keperluan</option>
+                    <option>Pertanyaan Produk</option>
+                    <option>Pemesanan Produk</option>
+                    <option>Pesanan Custom</option>
+                    <option>Kerja Sama</option>
+                    <option>Lainnya</option>
+                </select>
+
+                <label>Pesan</label>
+                <textarea id="pesan" rows="5"
+                    placeholder="Tuliskan pesan kamu..."
+                    required></textarea>
+
+                <button type="submit">Kirim Pesan →</button>
+
+                <p id="status"></p>
+            </form>
+        </div>
+
+    </section>
+
+    <!-- ORDER INFORMATION -->
+    <section class="order-section">
+        <p class="small-title">LET'S CREATE SOMETHING BEAUTIFUL</p>
+        <h2>Ingin Memiliki Karya Sulaman?</h2>
+        <p>
+            Ceritakan ide, warna, atau motif yang kamu inginkan.
+            Kami akan membantu mewujudkan karya yang bermakna.
+        </p>
+        <a href="produk.html" class="order-button">
+            Lihat Koleksi Produk
+        </a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <h2>SULAM <span>NISA</span></h2>
+        <p>Sentuhan tangan, sentuhan keindahan.</p>
+
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="profile.html">Profile</a>
+            <a href="produk.html">Produk</a>
+            <a href="kontak.html">Kontak</a>
+        </div>
+
+        <p class="copyright">
+            © 2026 SULAM NISA. All Rights Reserved.
+        </p>
+    </footer>
+
+    <script>
+        document.getElementById("contactForm")
+        .addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            document.getElementById("status").textContent =
+                "Formulir berhasil diisi. Untuk mengirim pesan, hubungkan formulir ini dengan layanan penerima pesan.";
+
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>
