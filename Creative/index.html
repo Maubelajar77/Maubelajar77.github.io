@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kreativa — Studio Digital Kreatif</title>
+    <!-- Font Modern dari Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Reset & Variabel Warna */
+        :root {
+            --bg-dark: #09090b;
+            --bg-card: #18181b;
+            --text-main: #f4f4f5;
+            --text-muted: #a1a1aa;
+            --accent-1: #6366f1; /* Indigo */
+            --accent-2: #ec4899; /* Pink */
+            --accent-3: #8b5cf6; /* Ungu */
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Efek Cahaya Background (Ambient Glow) */
+        .glow-bg {
+            position: fixed;
+            top: -150px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(99,102,241,0.22) 0%, rgba(236,72,153,0.12) 40%, rgba(9,9,11,0) 70%);
+            filter: blur(80px);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Navigasi */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(9, 9, 11, 0.75);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        nav {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(to right, #fff, #a1a1aa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        /* Tombol */
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.6rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            color: #fff;
+            border: none;
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(236, 72, 153, 0.45);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 11rem 2rem 6rem;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            color: var(--accent-2);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -1.5px;
+            margin-bottom: 1.5rem;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #818cf8, #f472b6, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Section Umum */
+        section {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.5px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+        }
+
+        /* Grid Layanan */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(139, 92, 246, 0.5);
+        }
+
+        .icon-box {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(99,102,241,0.2), rgba(236,72,153,0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Portfolio / Karya */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .work-card {
+            border-radius: 20px;
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease;
+        }
+
+        .work-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .work-thumb {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .thumb-1 { background: linear-gradient(135deg, #4f46e5, #06b6d4); }
+        .thumb-2 { background: linear-gradient(135deg, #ec4899, #f59e0b); }
+        .thumb-3 { background: linear-gradient(135deg, #8b5cf6, #ec4899); }
+
+        .work-info {
+            padding: 1.5rem;
+        }
+
+        .work-info span {
+            font-size: 0.8rem;
+            color: var(--accent-2);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .work-info h3 {
+            margin: 0.4rem 0;
+            font-size: 1.2rem;
+        }
+
+        /* Call to Action (CTA) */
+        .cta-box {
+            background: linear-gradient(135deg, rgba(99,102,241,0.15), rgba(236,72,153,0.15));
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .cta-box h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-box p {
+            color: var(--text-muted);
+            max-width: 500px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            padding: 2.5rem 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsif HP */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero {
+                padding: 8.5rem 1.5rem 4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow-bg"></div>
+
+    <!-- Header & Navigasi -->
+    <header>
+        <nav>
+            <div class="logo">Kreativa<span>.</span></div>
+            <ul class="nav-links">
+                <li><a href="#layanan">Layanan</a></li>
+                <li><a href="#karya">Karya</a></li>
+                <li><a href="#kontak" class="btn btn-primary" style="padding: 0.55rem 1.2rem; color: #fff;">Mulai Proyek</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <main>
+        <section class="hero">
+            <div class="badge">✨ Creative Digital Studio</div>
+            <h1>Wujudkan Ide Menjadi <br><span class="gradient-text">Karya Digital Luar Biasa</span></h1>
+            <p>Kami merancang desain modern, website interaktif, dan identitas visual yang membantu proyek atau brand Anda tampil beda di dunia digital.</p>
+            <div class="hero-buttons">
+                <a href="#karya" class="btn btn-primary">Lihat Karya Kami</a>
+                <a href="#layanan" class="btn btn-outline">Pelajari Layanan</a>
+            </div>
+        </section>
+
+        <!-- Layanan -->
+        <section id="layanan">
+            <div class="section-header">
+                <h2>Apa yang Kami Kerjakan?</h2>
+                <p>Kombinasi estetika desain dan performa teknologi modern.</p>
+            </div>
+            <div class="grid-3">
+                <div class="card">
+                    <div class="icon-box">🎨</div>
+                    <h3>UI/UX Design</h3>
+                    <p>Antarmuka yang bersih, estetik, dan mudah digunakan untuk pengalaman pengguna terbaik di desktop maupun mobile.</p>
+                </div>
+                <div class="card">
+                    <div class="icon-box">💻</div>
+                    <h3>Web Development</h3>
+                    <p>Pembuatan website cepat, responsif, dan terstruktur dengan kode HTML, CSS, serta JavaScript modern.</p>
+                </div>
+                <div class="card">
+                    <div class="icon-box">🚀</div>
+                    <h3>Brand Identity</h3>
+                    <p>Membentuk karakter visual mulai dari palet warna, tipografi, hingga gaya komunikasi yang mudah diingat.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portofolio / Karya -->
+        <section id="karya">
+            <div class="section-header">
+                <h2>Karya Pilihan</h2>
+                <p>Beberapa eksplorasi desain dan proyek kreatif terbaru.</p>
+            </div>
+            <div class="portfolio-grid">
+                <div class="work-card">
+                    <div class="work-thumb thumb-1">Nova Dashboard</div>
+                    <div class="work-info">
+                        <span>Web App</span>
+                        <h3>Nova Analytics UI</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Desain dashboard modern untuk memantau data secara visual dan real-time.</p>
+                    </div>
+                </div>
+                <div class="work-card">
+                    <div class="work-thumb thumb-2">Lumina Studio</div>
+                    <div class="work-info">
+                        <span>Branding</span>
+                        <h3>Lumina Visual Identity</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Konsep identitas merek dan landing page untuk studio fotografi kreatif.</p>
+                    </div>
+                </div>
+                <div class="work-card">
+                    <div class="work-thumb thumb-3">Aura Music</div>
+                    <div class="work-info">
+                        <span>UI Design</span>
+                        <h3>Aura Streaming App</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Eksplorasi antarmuka aplikasi pemutar musik dengan gaya glassmorphism.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section id="kontak">
+            <div class="cta-box">
+                <h2>Punya Ide Menarik?</h2>
+                <p>Mari berkolaborasi dan ubah konsep Anda menjadi kenyataan yang memukau.</p>
+                <a href="mailto:halo@contohdomain.com" class="btn btn-primary">Hubungi Kami Sekarang</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Kreativa Studio. Dibuat dengan HTML & CSS modern.</p>
+    </footer>
+
+</body>
+</html>
